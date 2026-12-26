@@ -1,0 +1,161 @@
+---
+layout: none
+---
+<!doctype html>
+<html lang="ja" data-boot="loading">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f8e5cb">
+<link rel="icon" href="favicon.ico" type="image/x-icon" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
+<title>新春 図書館おみくじ</title>
+<meta name="description" content="本が好きな人に贈る、遊べる年賀状。司書さんと探偵さんと一緒におみくじ筒を振って、今年の読書運を占おう。">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="YAWATOSHO GAMES">
+<meta property="og:title" content="新春 図書館おみくじ">
+<meta property="og:description" content="本が好きな人に贈る、遊べる年賀状。司書さんと探偵さんと一緒におみくじ筒を振って、今年の読書運を占おう。">
+<meta property="og:url" content="{{ site.url }}{{ site.baseurl }}{{ page.url | remove: 'index.html' }}">
+<meta property="og:image" content="{{ site.url }}{{ site.baseurl }}{{ page.url | remove: 'index.html' }}assets/ogp.webp">
+<meta property="og:image:type" content="image/webp">
+<meta property="og:image:width" content="1672">
+<meta property="og:image:height" content="941">
+<meta property="og:image:alt" content="「新春 図書館おみくじ」。雪の神社で晴れ着の司書さんがおみくじ筒を手に、探偵さんと笑い合っている。">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="新春 図書館おみくじ">
+<meta name="twitter:description" content="本が好きな人に贈る、遊べる年賀状。司書さんと探偵さんと一緒におみくじ筒を振って、今年の読書運を占おう。">
+<meta name="twitter:image" content="{{ site.url }}{{ site.baseurl }}{{ page.url | remove: 'index.html' }}assets/ogp.webp">
+<meta name="twitter:image:alt" content="「新春 図書館おみくじ」。雪の神社で晴れ着の司書さんがおみくじ筒を手に、探偵さんと笑い合っている。">
+<script>
+// Keep recovery independent of the deferred game scripts.
+function bootFailed(){
+  if(document.documentElement.dataset.boot!=='loading')return;
+  document.documentElement.dataset.boot='failed';
+  function showRetry(){
+    document.getElementById('start').hidden=true;
+    document.getElementById('bootError').hidden=false;
+  }
+  if(document.getElementById('bootError'))showRetry();
+  else document.addEventListener('DOMContentLoaded',showRetry,{once:true});
+}
+window.addEventListener('error',event=>{
+  const file=event.target.src||event.filename||'';
+  if(/\/game\/(share|data|layout|sprites|art|sound|play)\.js$/.test(file))bootFailed();
+},true);
+const bootTimeout=setTimeout(bootFailed,30000);
+</script>
+<link rel="stylesheet" href="game/style.css" onerror="bootFailed()">
+<link rel="stylesheet" href="game/type.css">
+<script defer src="game/share.js"></script>
+<script defer src="game/analytics.js" data-measurement-id="G-J6NS8CCNWN"></script>
+<script defer src="game/data.js"></script>
+<script defer src="game/layout.js"></script>
+<script defer src="game/sprites.js"></script>
+<script defer src="game/art.js"></script>
+<script defer src="game/sound.js"></script>
+<script defer src="game/play.js"></script>
+</head>
+<body>
+<div id="outer"></div>
+<div id="fit">
+<main id="stage" data-phase="start" aria-label="新春 図書館おみくじ">
+  <canvas id="back"></canvas>
+  <canvas id="boughs"></canvas>
+  <div id="header"><h1>新春 図書館おみくじ</h1></div>
+  <button id="sound" aria-label="音を消す" aria-pressed="false">
+    <svg viewBox="0 0 40 40"><path d="M4 15H10L19 7V33L10 25H4Z" fill="currentColor"/>
+    <g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round">
+    <path class="on" d="M25 14Q30 20 25 26M30 9Q40 20 30 31"/><path class="off" d="M25 15L35 25M25 25L35 15"/></g></svg>
+  </button>
+  <section id="duo" aria-live="polite">
+    <div id="detective" class="actor"><canvas></canvas></div>
+    <div id="librarian" class="actor"><canvas></canvas></div>
+    <div id="speech"><svg aria-hidden="true"><path id="outline"/></svg><span id="line"></span><i></i></div>
+  </section>
+  <div id="shadow"></div>
+  <div id="rig">
+    <div id="tube" aria-label="おみくじ筒">
+      <div id="barrel">
+        <canvas id="wood"></canvas>
+        <div id="slot">
+          <div id="stick"><div id="inscription"><span>第</span><span id="number"></span><span>番</span></div></div>
+        </div>
+        <div id="glint"></div>
+      </div>
+    </div>
+  </div>
+  <div id="cue" aria-hidden="true"><svg viewBox="0 0 74 206">
+   <path d="M37 26L4 77H24V98H50V77H70ZM37 180L4 129H24V108H50V129H70Z" fill="#c34234"/>
+   <path d="M12 7L19 18M37 3V14M62 7L55 18 M12 199L19 188M37 203V192M62 199L55 188" stroke="#e0a344" stroke-linecap="round" stroke-width="6"/></svg></div>
+  <div id="scroll" aria-live="polite">
+    <div id="sheet"><canvas id="paper"></canvas><canvas id="upper"></canvas><canvas id="lower"></canvas><canvas id="rank"></canvas><canvas id="poem"></canvas></div>
+  </div>
+  <div id="effects"></div>
+  <button id="start" class="red" disabled aria-live="polite">おみくじを準備中…</button>
+  <div id="soundHint">音声が流れます</div>
+  <div id="bootError" role="alert" hidden>
+    素材を読み込めませんでした
+    <button class="red" onclick="location.reload()">読み込み直す</button>
+  </div>
+  <button id="next" aria-label="次の台詞へ"></button>
+  <button id="skip">すぐに引く <b>»</b></button>
+  <div id="guidance"><span>つかんで上下に振ろう</span></div>
+  <button id="draw" class="ivory">ボタンで引く</button>
+  <button id="motion" hidden aria-label="端末を振って引く" title="端末を振って引く">
+    <svg viewBox="0 0 40 40" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"><rect x="12" y="6" width="16" height="28" rx="3"/><path d="M18 30H22 M7 14Q3 20 7 26M33 14Q37 20 33 26M3 10Q-3 20 3 30M37 10Q43 20 37 30"/></svg>
+  </button>
+  <fieldset id="actions" aria-label="おみくじの結果操作" disabled inert>
+    <button id="again" class="red">もう一度引く</button>
+    <button id="postX" aria-label="Xでおみくじの結果をシェア">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M1 2h6.9l5.2 7.3L19.5 2H22l-7.8 8.9L23 23h-6.9l-5.6-7.9L3.6 23H1l8.4-9.5ZM4.3 3.7l12.7 17.6h2.7L7 3.7Z"/></svg>でシェア
+    </button>
+    <button id="save" class="ivory" disabled aria-live="polite">画像保存</button>
+    <button id="share" class="ivory" aria-label="画像を共有" hidden>
+      <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 17H6V36H34V17H27M20 24V3M12 11L20 3L28 11"/></svg>
+    </button>
+  </fieldset>
+  <div id="cardError" role="status" hidden>画像を作れませんでした。再生成できます。</div>
+  <div id="notice" role="status"></div>
+</main>
+<footer aria-label="クレジットとプライバシー">
+  <a href="https://yawatosho.hateblo.jp/" target="_blank" rel="noopener">やわらか図書館学</a>
+  <span aria-hidden="true"></span>
+  <a href="https://yawatosho.github.io/" target="_blank" rel="noopener" lang="en">YAWATOSHO GAMES</a>
+  <span aria-hidden="true"></span>
+  <button id="privacyOpen" type="button" aria-haspopup="dialog" aria-controls="privacy">プライバシー</button>
+</footer>
+</div>
+<script>
+// Size the loading screen even while the artwork is in transit.
+const fitBox=document.getElementById('fit');
+function fitGame(){
+  const zoom=Math.min(fitBox.clientWidth/540,fitBox.clientHeight/960);
+  document.getElementById('stage').style.setProperty('--zoom',zoom);
+  fitBox.style.setProperty('--half-stage',zoom*480+'px');
+}
+fitGame();
+new ResizeObserver(fitGame).observe(fitBox);
+</script>
+<dialog id="privacy" aria-labelledby="privacyTitle">
+  <h2 id="privacyTitle" tabindex="-1" autofocus>プライバシー</h2>
+  <div id="privacyBody" tabindex="0" role="region" aria-label="プライバシーの説明">
+    <h3>アクセス解析</h3>
+    <p>公開版では、遊ばれ方を把握してゲームを改善するため、Google アナリティクスを利用しています。Cookie などを使って閲覧状況を計測し、ページのURLなどの情報がGoogleに送信されます。</p>
+    <p><a href="https://policies.google.com/technologies/partner-sites?hl=ja" target="_blank" rel="noopener">Googleによる情報の利用について</a></p>
+    <h3>端末に保存する情報</h3>
+    <p>音のオン・オフはこのブラウザに保存します。端末を振って遊ぶときのセンサーの値は、端末内で振る動きの判定にだけ使います。</p>
+    <h3>結果の保存と共有</h3>
+    <p>おみくじの抽選と画像の作成は端末内で行います。「Xでシェア」を押すと、結果とゲームのURLを含む投稿文がXに渡ります。投稿前に内容を確認できます。</p>
+  </div>
+  <form method="dialog"><button class="ivory">閉じる</button></form>
+</dialog>
+<dialog id="preview"><img alt="保存用おみくじ"><p>画像を長押しして保存できます</p><button class="ivory">閉じる</button></dialog>
+<dialog id="postPreview" aria-labelledby="postTitle">
+  <h2 id="postTitle">Xの投稿プレビュー</h2>
+  <p id="postText"></p>
+  <p class="postNote">公開後はゲームのURLを添えて、Xの投稿画面が開きます。</p>
+  <form method="dialog"><button class="ivory">閉じる</button></form>
+</dialog>
+</body>
+</html>

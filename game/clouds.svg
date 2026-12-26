@@ -1,0 +1,3 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 690" fill="#e3b65f">
+<path d="M0 133H186a8 8 0 0 0 0-16H151a8 8 0 0 1 0-16H268a8 8 0 0 0 0-16H28a8 8 0 0 0 0 16H81a8 8 0 0 1 0 16H0Z M205 133h54a8 8 0 0 0 0-16h-54a8 8 0 0 0 0 16M308 43l6 6-6 6-6-6M100 192l9 9-9 9-9-9M316 166l4 4-4 4-4-4"/>
+<g transform="translate(0 180) rotate(17)" fill="none" stroke="#fffbeb"><path id="stream" d="M-100 76C204 16 489 189 271 258S-56 325 11 391 374 425 456 452S567 520 299 565" stroke-width="14"/><use href="#stream" y="-18" stroke-width="3"/><use href="#stream" y="17" stroke-width="3"/></g></svg>
