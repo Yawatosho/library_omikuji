@@ -108,28 +108,28 @@ const DATA = {
     {
       "id": "omikuji_009",
       "fortune": "中吉",
-      "message": "書店に長居するべからず",
-      "reading_text": "中吉。書店に長居するべからず。",
-      "detective_text": "守れそう？",
-      "librarian_text": "もう一度引いてもいいですか？",
+      "message": "書より得た知恵、思わぬところで役立つ",
+      "reading_text": "中吉。書より得た知恵、思わぬところで役立つ。",
+      "detective_text": "何が役に立つか、わからないものだね",
+      "librarian_text": "やっぱり、どんな本も読んでおくべきですね！",
       "reading_wav": "omikuji_009_read.mp3",
       "detective_wav": "omikuji_009_detective.mp3",
       "librarian_wav": "omikuji_009_librarian.mp3",
-      "detective_style": "いたずらっぽく",
-      "librarian_style": "少し困ったように"
+      "detective_style": "親しみを込めて、しみじみと自然に",
+      "librarian_style": "読書の良さを実感して、上品に嬉しそうに"
     },
     {
       "id": "omikuji_010",
       "fortune": "中吉",
-      "message": "あと一章と思うなかれ",
-      "reading_text": "中吉。あと一章と思うなかれ。",
-      "detective_text": "夜更かしには気をつけないとね",
-      "librarian_text": "あと二章ならいいんでしょうか？",
+      "message": "一冊の書より新たな趣味が生まれる",
+      "reading_text": "中吉。一冊の書より新たな趣味が生まれる。",
+      "detective_text": "読書以外の趣味も増えそうだね",
+      "librarian_text": "まずはその趣味の本を集めないといけませんね！",
       "reading_wav": "omikuji_010_read.mp3",
       "detective_wav": "omikuji_010_detective.mp3",
       "librarian_wav": "omikuji_010_librarian.mp3",
-      "detective_style": "優しくたしなめるように",
-      "librarian_style": "真剣に考えるように"
+      "detective_style": "親しみやすく、楽しそうに",
+      "librarian_style": "新しい趣味の本に心を弾ませて、自然に明るく"
     },
     {
       "id": "omikuji_011",
@@ -370,13 +370,13 @@ const DATA = {
       "fortune": "小吉",
       "message": "読書の前に灯りを整えよ",
       "reading_text": "小吉。読書の前に灯りを整えよ。",
-      "detective_text": "暗いところで本を読んじゃだめだよ",
-      "librarian_text": "寝たふりをして読むのもだめでしょうか？",
+      "detective_text": "今年は読書用の照明でも買おうかな",
+      "librarian_text": "ふふっ、素敵な読書空間にしましょうね！",
       "reading_wav": "omikuji_029_read.mp3",
       "detective_wav": "omikuji_029_detective.mp3",
       "librarian_wav": "omikuji_029_librarian.mp3",
-      "detective_style": "優しくたしなめるように",
-      "librarian_style": "少し困ったように"
+      "detective_style": "気軽に、楽しそうに",
+      "librarian_style": "心地よい読書空間を想像して、上品に微笑みながら"
     },
     {
       "id": "omikuji_030",
@@ -448,26 +448,26 @@ const DATA = {
       "fortune": "末吉",
       "message": "物語の結末、急ぐべからず",
       "reading_text": "末吉。物語の結末、急ぐべからず。",
-      "detective_text": "先に最後のページを読んじゃだめだって",
-      "librarian_text": "探偵さんは犯人を知りたくなりませんか？",
+      "detective_text": "面白い本ほど、早く続きが読みたくなるよね",
+      "librarian_text": "でも、読み終わってしまうのも寂しいんですよね",
       "reading_wav": "omikuji_035_read.mp3",
       "detective_wav": "omikuji_035_detective.mp3",
       "librarian_wav": "omikuji_035_librarian.mp3",
-      "detective_style": "楽しそうに",
-      "librarian_style": "好奇心いっぱいに"
+      "detective_style": "親しみを込めて、共感するように",
+      "librarian_style": "物語の終わりを惜しんで、穏やかに共感して"
     },
     {
       "id": "omikuji_036",
       "fortune": "末吉",
       "message": "読みかけの書に再び縁あり",
       "reading_text": "末吉。読みかけの書に再び縁あり。",
-      "detective_text": "途中で読むのをやめた本、何冊くらいある？",
-      "librarian_text": "数えるところから始めましょうか……",
+      "detective_text": "昔、難しくて途中で諦めた本があったなあ",
+      "librarian_text": "今なら楽しめるかもしれませんね！",
       "reading_wav": "omikuji_036_read.mp3",
       "detective_wav": "omikuji_036_detective.mp3",
       "librarian_wav": "omikuji_036_librarian.mp3",
-      "detective_style": "いたずらっぽく",
-      "librarian_style": "少し困ったように"
+      "detective_style": "昔を懐かしんで、自然に",
+      "librarian_style": "優しく励ますように、明るく前向きに"
     },
     {
       "id": "omikuji_037",

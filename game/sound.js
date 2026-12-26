@@ -134,8 +134,13 @@ const Sound = (() => {
   }
   // Retain only the next group of cues. Reuse an in-flight download on playback.
   const upcoming=new Map();
+  // Keep the WAV and published MP3 cache keys in sync for the revised lines.
+  function voiceUrl(file){
+    const revised=/^omikuji_(?:(?:009|010)_read|(?:009|010|029|035|036)_(?:detective|librarian))\.(?:wav|mp3)$/.test(file);
+    return 'voice/'+file+(revised?'?v=20261226-2':'');
+  }
   function load(file,signal){
-    return fetch('voice/'+file,{signal}).then(r=>{
+    return fetch(voiceUrl(file),{signal}).then(r=>{
       if(!r.ok){if(r.status===404)missing.add(file);throw Error()}
       return r.arrayBuffer();
     }).then(buf=>ctx.decodeAudioData(buf));
@@ -211,7 +216,7 @@ const Sound = (() => {
       }
       if(fileMode||!ctx){
         usingPlayer=true;
-        player.src='voice/'+file;
+        player.src=voiceUrl(file);
         player.onended=ended;
         player.onplaying=()=>playing(player.duration-player.currentTime);
         player.onerror=()=>{missing.add(file);fallback()};
