@@ -41,7 +41,7 @@ const Sound = (() => {
   const missing=new Set();
   try{muted=localStorage.getItem('omikuji.mute')==='yes'}catch{}
   function volume(){
-    const musicLevel=quiet ? .042 : .12;
+    const musicLevel=quiet ? .084 : .24;
     if(master)master.gain.setTargetAtTime(muted?0:1,ctx.currentTime,.008);
     if(bgm)bgm.gain.setTargetAtTime(musicLevel,ctx.currentTime,.1);
     music.muted=player.muted=muted;
@@ -58,7 +58,7 @@ const Sound = (() => {
       try{
         ctx=new (window.AudioContext||window.webkitAudioContext)();
         master=ctx.createGain();master.connect(ctx.destination);
-        bgm=ctx.createGain();bgm.connect(master);
+        bgm=ctx.createGain();bgm.gain.value=0;bgm.connect(master);
         noise=ctx.createBuffer(1,ctx.sampleRate,ctx.sampleRate);
         const a=noise.getChannelData(0);
         for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1;
