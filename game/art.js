@@ -162,7 +162,7 @@ const Art = (() => {
     c.strokeStyle=gold;c.lineWidth=2;c.strokeRect(9,9,522,792);c.strokeRect(14,14,512,782);
     c.save();c.beginPath();c.rect(15,15,510,780);c.clip();
     c.drawImage($('boughs'),-25,-145,590,960);c.restore();
-    text(c,'令 和 十 年　 謹 賀 新 春',270,48,24,red);
+    text(c,'令 和 九 年　 謹 賀 新 春',270,48,24,red);
     flower(c,81,46,17);flower(c,459,46,17);
     c.save();c.translate(106,83);c.scale(.948,.948);
     c.shadowColor='#78370455';c.shadowBlur=28;c.shadowOffsetY=8;
