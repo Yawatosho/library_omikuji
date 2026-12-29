@@ -41,7 +41,7 @@ const Sound = (() => {
   const missing=new Set();
   try{muted=localStorage.getItem('omikuji.mute')==='yes'}catch{}
   function volume(){
-    const musicLevel=quiet ? .084 : .24;
+    const musicLevel=quiet ? .30 : .42;
     if(master)master.gain.setTargetAtTime(muted?0:1,ctx.currentTime,.008);
     if(bgm)bgm.gain.setTargetAtTime(musicLevel,ctx.currentTime,.1);
     music.muted=player.muted=muted;
